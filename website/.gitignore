@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+instance/
+.env
+browser_tests/chrome-test-profile/
+browser_tests/report/
+browser_tests/test_data/

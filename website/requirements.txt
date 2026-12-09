@@ -1,0 +1,5 @@
+Flask>=3.0,<4
+PyMySQL>=1.1,<2
+pytest>=8
+# only needed to host on Linux (e.g. Render); not used on Windows
+gunicorn; platform_system != "Windows"

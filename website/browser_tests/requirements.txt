@@ -1,0 +1,2 @@
+# Only needed for the browser tests (uses your installed Google Chrome, no extra browser download)
+playwright>=1.40

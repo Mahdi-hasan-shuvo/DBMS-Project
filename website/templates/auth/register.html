@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Admin · PharmaCare</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23065f46'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
+  <style>
+  body { min-height:100vh; display:grid; place-items:center; background:#ecfdf5; font-family:Inter,Arial,sans-serif; padding:24px; }
+  .auth-card { width:100%; max-width:480px; background:#fff; border:1px solid #e5eee9; border-radius:20px; padding:32px; box-shadow:0 16px 45px rgba(6,95,70,.10); }
+  .auth-logo { width:56px;height:56px;border-radius:16px;background:#065f46;color:white;display:grid;place-items:center;font-size:28px;margin:0 auto 16px; }
+  .auth-btn { background:#065f46;color:white;border:0; }
+  .auth-btn:hover { background:#064e3b;color:white; }
+  </style>
+</head>
+<body>
+  <section class="auth-card">
+    <div class="text-center mb-4">
+      <div class="auth-logo"><i class="bi bi-person-plus"></i></div>
+      <h3 class="fw-bold mb-1">Create Admin Account</h3>
+      <p class="text-secondary mb-0">Set up your PharmaCare administrator</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    <form method="post">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input class="form-control" name="username" autocomplete="username" required placeholder="Create username" value="{{ request.form.get('username', '') }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email ID</label>
+        <input class="form-control" type="email" name="email" autocomplete="email" required placeholder="example@email.com" value="{{ request.form.get('email', '') }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Mobile Number</label>
+        <input class="form-control" type="tel" name="mobile" autocomplete="tel" required placeholder="e.g. +8801XXXXXXXXX" value="{{ request.form.get('mobile', '') }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Nationality</label>
+        <input class="form-control" type="text" name="nationality" autocomplete="country-name" required placeholder="Enter your nationality" value="{{ request.form.get('nationality', '') }}">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">New Password</label>
+        <input class="form-control" type="password" name="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters">
+      </div>
+      <div class="mb-4">
+        <label class="form-label">Confirm New Password</label>
+        <input class="form-control" type="password" name="confirm_password" minlength="8" autocomplete="new-password" required placeholder="Enter password again">
+      </div>
+      <button class="btn auth-btn btn-lg w-100" type="submit"><i class="bi bi-person-check me-2"></i>Create Admin</button>
+    </form>
+    <p class="text-center text-secondary small mt-4 mb-0">Only the first admin account can be registered.</p>
+  </section>
+</body></html>
