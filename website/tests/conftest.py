@@ -50,6 +50,7 @@ def app(db_path):
     return create_app({"TESTING": True, "SQLITE_PATH": db_path, "AUTO_INIT_DB": False})
 
 
+<<<<<<< HEAD
 def logged_in(client):
     """Create the admin account (if needed) and mark the client's session as signed in."""
     from werkzeug.security import generate_password_hash
@@ -75,6 +76,10 @@ def client(app):
 @pytest.fixture
 def anon_client(app):
     """A client that is not logged in."""
+=======
+@pytest.fixture
+def client(app):
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
     return app.test_client()
 
 

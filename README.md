@@ -4,7 +4,11 @@
 
 **A Database-Driven Pharmacy Management Solution**
 
+<<<<<<< HEAD
 Built with Python Flask, MySQL / SQLite, HTML, Bootstrap 5, Tailwind CSS and JavaScript
+=======
+Built with PHP, MySQL, HTML, CSS, and JavaScript
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 
 [Features](#-features) · [Database Design](#-database-design) · [Installation](#-installation-guide) · [Project Goals](#-project-goals)
 
@@ -45,7 +49,11 @@ Traditional pharmacy record-keeping can lead to inaccurate stock information, di
 | 📊 Basic Reports | Review sales and purchase records. |
 | 🔍 Search Functionality | Find medicine and business records quickly. |
 
+<<<<<<< HEAD
 > All features above are implemented in the Flask application in [`website/`](website/README.md).
+=======
+> **Note:** The features listed above describe the proposed project scope. Their implementation depends on the current application code.
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 
 ---
 
@@ -53,6 +61,7 @@ Traditional pharmacy record-keeping can lead to inaccurate stock information, di
 
 | Technology | Purpose |
 |---|---|
+<<<<<<< HEAD
 | Python 3 + Flask | Backend application logic and routing |
 | Jinja2 templates (HTML5) | Page structure |
 | Bootstrap 5 + Bootstrap Icons | UI components (modals, forms, tables) |
@@ -61,6 +70,14 @@ Traditional pharmacy record-keeping can lead to inaccurate stock information, di
 | MySQL / MariaDB (XAMPP) | Relational database (production / demo) |
 | SQLite | Zero-setup local database (default) |
 | pytest + Playwright | Automated and browser testing |
+=======
+| HTML5 | Application structure |
+| CSS3 | Styling and layout |
+| JavaScript | Client-side interactions |
+| PHP | Backend application logic |
+| MySQL | Relational database |
+| XAMPP | Local development environment |
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 
 ---
 
@@ -201,6 +218,7 @@ This project demonstrates the following database concepts:
 
 ## 🚀 Installation Guide
 
+<<<<<<< HEAD
 ### Quick start (SQLite, no database server needed)
 
 ```powershell
@@ -245,6 +263,132 @@ website/
 └── tests/              # pytest suite
 ```
 
+=======
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+Install the following software:
+
+- [XAMPP](https://www.apachefriends.org/)
+- A modern web browser
+- A code editor, such as [Visual Studio Code](https://code.visualstudio.com/)
+
+### Step 1: Clone the Repository
+
+Open your terminal and run:
+
+```bash
+git clone https://github.com/Mahdi-hasan-shuvo/DBMS-Project.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd DBMS-Project
+```
+
+### Step 2: Move the Project to XAMPP
+
+Copy the project folder into your XAMPP `htdocs` directory.
+
+Example on Windows:
+
+```text
+C:\xampp\htdocs\DBMS-Project
+```
+
+### Step 3: Start XAMPP Services
+
+Open the XAMPP Control Panel and start:
+
+- Apache
+- MySQL
+
+### Step 4: Create the Database
+
+1. Open [http://localhost/phpmyadmin](http://localhost/phpmyadmin).
+2. Create a database named `pharmacy_management`.
+3. Import the project's SQL database file if one is included in the repository.
+
+If no SQL file exists yet, create the required tables using the proposed database design before running the application.
+
+### Step 5: Configure the Database Connection
+
+Update the application's database configuration with your local MySQL credentials.
+
+Example configuration:
+
+```php
+<?php
+$host = "localhost";
+$username = "root";
+$password = "";
+$database = "pharmacy_management";
+
+$conn = new mysqli(
+    $host,
+    $username,
+    $password,
+    $database
+);
+
+if ($conn->connect_error) {
+    die("Database connection failed.");
+}
+
+$conn->set_charset("utf8mb4");
+?>
+```
+
+Use the configuration file and variable names expected by your application. The example above assumes the default local XAMPP MySQL credentials.
+
+### Step 6: Run the Application
+
+Open your browser and visit:
+
+[http://localhost/DBMS-Project/](http://localhost/DBMS-Project/)
+
+The exact URL may vary depending on the project's folder structure and entry-point file.
+
+---
+
+## 📁 Suggested Project Structure
+
+```text
+DBMS-Project/
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── config/
+│   └── database.php
+│
+├── includes/
+│   ├── header.php
+│   └── footer.php
+│
+├── medicines/
+├── categories/
+├── suppliers/
+├── customers/
+├── purchases/
+├── sales/
+├── reports/
+│
+├── database/
+│   └── pharmacy_management.sql
+│
+├── index.php
+├── README.md
+└── .gitignore
+```
+
+This is a suggested structure, not a claim about the repository's existing files.
+
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 ---
 
 ## 📊 Expected Reports
@@ -312,10 +456,17 @@ These are potential extensions and are not necessarily included in the current v
 |---|---|
 | Project Name | Pharmacy Management System |
 | Project Type | Database Management System (DBMS) Project |
+<<<<<<< HEAD
 | Database | MySQL (XAMPP) / SQLite |
 | Backend | Python Flask |
 | Frontend | HTML, Bootstrap 5, Tailwind CSS, JavaScript |
 | Local Server | Flask dev server + XAMPP MySQL |
+=======
+| Database | MySQL |
+| Backend | PHP |
+| Frontend | HTML, CSS, JavaScript |
+| Local Server | XAMPP |
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 | Repository | [DBMS-Project](https://github.com/Mahdi-hasan-shuvo/DBMS-Project) |
 | Author / Student | Mahdi Hasan Shuvo |
 | Student ID | To be added |
@@ -325,7 +476,11 @@ These are potential extensions and are not necessarily included in the current v
 
 ## 📸 Screenshots
 
+<<<<<<< HEAD
 UI design mockups are in `251-115-030_251-115-022/`; the implemented pages follow them.
+=======
+Add screenshots of the actual application here to showcase its interface and functionality.
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 
 Suggested screenshots:
 

@@ -7,7 +7,11 @@ CLI:  flask --app app init-db  (recreate tables, empty)
 import datetime
 
 import click
+<<<<<<< HEAD
 from flask import Flask, render_template, request, session, redirect, url_for
+=======
+from flask import Flask, render_template
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 
 import utils
 from config import Config
@@ -26,6 +30,7 @@ def create_app(overrides=None):
 
     register_blueprints(app)
 
+<<<<<<< HEAD
     @app.before_request
     def require_admin_login():
         # Authentication pages and static assets must remain publicly accessible.
@@ -40,6 +45,8 @@ def create_app(overrides=None):
             session.clear()
             return redirect(url_for("auth.login"))
 
+=======
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
     app.jinja_env.filters.update(
         money=utils.fmt_money,
         num=utils.fmt_num,
@@ -118,6 +125,7 @@ def create_app(overrides=None):
         click.echo(f"Loaded demo data into {app.config['DB_ENGINE']}.")
 
     ensure_database(app)
+<<<<<<< HEAD
     # Keep admin credentials in a separate table; existing pharmacy tables/data are untouched.
     with app.app_context():
         from routes.auth import create_admin_table
@@ -125,6 +133,8 @@ def create_app(overrides=None):
             create_admin_table()
         except Exception as exc:
             app.logger.warning("Admin authentication table is not available yet: %s", exc)
+=======
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
     return app
 
 

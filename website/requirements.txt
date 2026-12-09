@@ -1,5 +1,12 @@
 Flask>=3.0,<4
 PyMySQL>=1.1,<2
 pytest>=8
+<<<<<<< HEAD
 # only needed to host on Linux (e.g. Render); not used on Windows
 gunicorn; platform_system != "Windows"
+=======
+Flask<4,>=3.0
+PyMySQL<2,>=1.1
+pytest>=8
+gunicorn
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a

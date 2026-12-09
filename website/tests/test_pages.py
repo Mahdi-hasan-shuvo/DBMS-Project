@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 from conftest import logged_in
+=======
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 import pytest
 
 PAGES = [
@@ -117,5 +120,9 @@ def test_bad_date_filter_is_400(client):
                                  "/sales/pos", "/alerts/", "/reports/", "/reports/?tab=purchases",
                                  "/reports/?tab=inventory", "/reports/?tab=stock", "/database/", "/categories/"])
 def test_pages_work_on_empty_database(empty_app, url):
+<<<<<<< HEAD
     res = logged_in(empty_app.test_client()).get(url)
+=======
+    res = empty_app.test_client().get(url)
+>>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
     assert res.status_code == 200, url
