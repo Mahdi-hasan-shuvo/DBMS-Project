@@ -96,18 +96,13 @@
         <a href="{{ url_for('purchases.new') }}" class="btn btn-soft d-none d-xl-inline-flex align-items-center"><i class="bi bi-truck me-2"></i>New Purchase</a>
         <button type="button" class="btn btn-soft d-none d-sm-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#medicineModal"
                 data-action="{{ url_for('medicines.create') }}" data-title="Add New Medicine"><i class="bi bi-plus-circle me-2"></i>Add Medicine</button>
-<<<<<<< HEAD
         <a href="{{ url_for('sales.pos') }}" class="btn btn-brand d-inline-flex align-items-center"><i class="bi bi-cart-plus"></i><span class="d-none d-sm-inline ms-2">New Sale</span></a>
-=======
-        <a href="{{ url_for('sales.pos') }}" class="btn btn-brand d-inline-flex align-items-center"><i class="bi bi-cart-plus me-2"></i>New Sale</a>
->>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
         <a href="{{ url_for('alerts.index') }}" class="icon-btn ms-1" title="Inventory alerts" aria-label="Inventory alerts">
           <i class="bi bi-bell"></i>
           {% if nav_counts.alerts %}<span class="badge-dot">{{ nav_counts.alerts }}</span>{% endif %}
         </a>
         <a href="{{ url_for('system.index') }}" class="icon-btn" title="Database & schema" aria-label="Database"><i class="bi bi-database"></i></a>
         <div class="user-chip d-none d-md-flex">
-<<<<<<< HEAD
           <span class="avatar">{{ (session.get('admin_username') or 'Admin')[:2].upper() }}</span>
           <span class="lh-sm">
             <span class="d-block fw-semibold">{{ session.get('admin_username', 'Admin') }}</span>
@@ -117,14 +112,6 @@
         <form action="{{ url_for('auth.logout') }}" method="post" class="ms-2">
           <button type="submit" class="btn btn-soft text-nowrap" title="Logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i><span class="d-none d-sm-inline ms-1">Logout</span></button>
         </form>
-=======
-          <span class="avatar">PA</span>
-          <span class="lh-sm">
-            <span class="d-block fw-semibold">Pharmacist Admin</span>
-            <span class="tw-text-xs text-muted-2">PharmD · Admin</span>
-          </span>
-        </div>
->>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
       </div>
     </header>
 

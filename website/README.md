@@ -6,13 +6,10 @@ The UI follows the mockups in `../251-115-030_251-115-022/`.
 
 ## Run it (Windows)
 
-<<<<<<< HEAD
 **Easiest:** double-click `run.bat`. It sets everything up on first run and opens the browser.
 
 Or by hand:
 
-=======
->>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 ```powershell
 cd website
 python -m venv .venv
@@ -45,7 +42,6 @@ demo data. The demo dates are relative to the day the file was generated, so `fl
 | Run all tests | `.venv\Scripts\python -m pytest` |
 | Run one test | `.venv\Scripts\python -m pytest tests/test_inventory.py::test_insufficient_stock_rolls_back_everything` |
 
-<<<<<<< HEAD
 
 
 ## Admin Login (added)
@@ -56,8 +52,6 @@ require an authenticated admin session. Use the **Logout** button in the top bar
 Admin credentials are stored in a separate `app_admin` table with a password hash; existing
 pharmacy tables and records are not modified by this feature.
 
-=======
->>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 ## Features
 
 - **Dashboard:** today's sales, KPIs, 7-day Rx/OTC revenue chart, quick dispense, recent sales/purchases, low-stock and expiry lists

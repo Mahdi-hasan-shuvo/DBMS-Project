@@ -23,7 +23,6 @@ def _load_dotenv(path):
 _load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
-<<<<<<< HEAD
 def _local_secret_key():
     """Random key that signs the login cookie, created once and kept in instance/secret_key.
 
@@ -46,10 +45,6 @@ def _local_secret_key():
 
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY") or _local_secret_key()
-=======
-class Config:
-    SECRET_KEY = os.environ.get("SECRET_KEY", "pharmacare-dev-secret-change-me")
->>>>>>> 9abb8d73eccca1e0af8ca31fb4ab99e64649c30a
 
     # "sqlite" (default, zero setup) or "mysql" (XAMPP / MySQL / MariaDB)
     DB_ENGINE = os.environ.get("DB_ENGINE", "sqlite").lower()
