@@ -12,7 +12,7 @@ def create_admin_table():
     db = get_db()
     if db.is_mysql:
         db.execute("""
-            CREATE TABLE IF NOT EXISTS app_admin (
+            CREATE TABLE IF NOT EXISTS App_admin (
                 admin_id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
                 username VARCHAR(100) NOT NULL UNIQUE,
                 email VARCHAR(255) NULL,
