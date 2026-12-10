@@ -18,8 +18,8 @@
   <section class="auth-card">
     <div class="text-center mb-4">
       <div class="auth-logo"><i class="bi bi-person-plus"></i></div>
-      <h3 class="fw-bold mb-1">Create Admin Account</h3>
-      <p class="text-secondary mb-0">Set up your PharmaCare administrator</p>
+      <h3 class="fw-bold mb-1">{{ 'Create Admin Account' if first_account else 'Add Admin Account' }}</h3>
+      <p class="text-secondary mb-0">{{ 'Set up your PharmaCare administrator' if first_account else 'Create a login for another staff member' }}</p>
     </div>
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for category, message in messages %}
@@ -53,6 +53,16 @@
       </div>
       <button class="btn auth-btn btn-lg w-100" type="submit"><i class="bi bi-person-check me-2"></i>Create Admin</button>
     </form>
-    <p class="text-center text-secondary small mt-4 mb-0">Only the first admin account can be registered.</p>
+    {% if first_account %}
+    <p class="text-center text-secondary small mt-4 mb-0">After this, more accounts can be added by a logged-in admin.</p>
+    {% else %}
+    <h6 class="fw-bold mt-4 mb-2">Existing accounts ({{ accounts|length }})</h6>
+    <ul class="list-group list-group-flush small mb-3">
+      {% for a in accounts %}
+      <li class="list-group-item px-0 d-flex justify-content-between"><span class="fw-semibold">{{ a.username }}</span><span class="text-secondary">{{ a.email or '' }}</span></li>
+      {% endfor %}
+    </ul>
+    <a href="{{ url_for('dashboard.index') }}" class="btn btn-outline-secondary w-100"><i class="bi bi-arrow-left me-2"></i>Back to Dashboard</a>
+    {% endif %}
   </section>
 </body></html>

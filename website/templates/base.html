@@ -109,6 +109,7 @@
             <span class="tw-text-xs text-muted-2">PharmaCare · Admin</span>
           </span>
         </div>
+        <a href="{{ url_for('auth.register') }}" class="icon-btn" title="Add admin account" aria-label="Add admin account"><i class="bi bi-person-plus"></i></a>
         <form action="{{ url_for('auth.logout') }}" method="post" class="ms-2">
           <button type="submit" class="btn btn-soft text-nowrap" title="Logout" aria-label="Logout"><i class="bi bi-box-arrow-right"></i><span class="d-none d-sm-inline ms-1">Logout</span></button>
         </form>

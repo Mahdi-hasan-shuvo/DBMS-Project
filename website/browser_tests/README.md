@@ -24,7 +24,7 @@ Then open `browser_tests\report\report.html`.
 5. `report/report.html` shows total / passed / failed, each failure's error,
    its screenshot and a recommended fix.
 
-## The 17 tests (in order)
+## The 18 tests (in order)
 
 | # | Test | Checks |
 |---|---|---|
@@ -35,16 +35,17 @@ Then open `browser_tests\report\report.html`.
 | 5 | Password length | Under 8 characters is rejected |
 | 6 | Password confirmation | Different passwords are rejected |
 | 7 | Admin account creation | Valid details create the admin |
-| 8 | Prevent multiple admins | /register is closed once an admin exists |
+| 8 | Sign-up closed to strangers | /register sends visitors to /login once an admin exists |
 | 9 | Protected pages | Pages redirect to /login when not logged in |
 | 10 | Invalid login | Wrong password and unknown user are rejected |
 | 11 | Case sensitivity | `ADMIN` does not log in as `admin` |
 | 12 | Valid login | Correct details open the dashboard |
-| 13 | Dashboard | Title, summary cards, chart and admin name show |
-| 14 | Page navigation | Every sidebar link opens the right page |
-| 15 | POS sale | Selling 2 units reduces the stock by 2 |
-| 16 | Responsive layout | No sideways scrolling at phone width; ☰ menu opens |
-| 17 | Logout | Logout returns to /login and pages are blocked again |
+| 13 | Add another account | Logged-in admin adds `staff2`, who can then log in |
+| 14 | Dashboard | Title, summary cards, chart and admin name show |
+| 15 | Page navigation | Every sidebar link opens the right page |
+| 16 | POS sale | Selling 2 units reduces the stock by 2 |
+| 17 | Responsive layout | No sideways scrolling at phone width; ☰ menu opens |
+| 18 | Logout | Logout returns to /login and pages are blocked again |
 
 The tests build on each other (register, then log in, then use the app, then log out),
 so they always run in this order on a fresh test database.

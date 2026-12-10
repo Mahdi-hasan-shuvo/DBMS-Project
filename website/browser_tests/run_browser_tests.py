@@ -187,6 +187,24 @@ def test_prevent_second_admin(page):
     assert "already exists" in flash_messages(page), "no 'already exists' message"
 
 
+def test_add_second_account(page):
+    """A logged-in admin can add another account, and that account can log in."""
+    fill_register_form(page, username="staff2", email="staff2@example.com")
+    page.locator("form button[type=submit]").click()
+    page.wait_for_load_state()
+    assert "Account 'staff2' created" in flash_messages(page), "no success message for the new account"
+    # log out, log in as the new account, then log back in as the main admin
+    page.goto(BASE_URL + "/")
+    page.locator("button[title=Logout]").click()
+    page.wait_for_load_state()
+    log_in(page, "staff2", ADMIN["password"])
+    assert current_path(page) == "/", "the new account could not log in"
+    page.locator("button[title=Logout]").click()
+    page.wait_for_load_state()
+    log_in(page, ADMIN["username"], ADMIN["password"])
+    assert current_path(page) == "/", "main admin could not log back in"
+
+
 def test_protected_pages_before_login(page):
     for path in ("/", "/medicines/", "/sales/pos", "/reports/", "/customers/"):
         page.goto(BASE_URL + path)
@@ -302,7 +320,7 @@ TESTS = [
     ("Admin account creation", test_admin_account_creation,
      "Check the INSERT INTO app_admin in register() and that the app_admin table exists."),
     ("Prevent multiple admin registrations", test_prevent_second_admin,
-     "register() must redirect to login when admin_exists() is true."),
+     "register() must redirect to login when an admin exists and nobody is logged in."),
     ("Protected pages need login", test_protected_pages_before_login,
      "require_admin_login() in app.py must redirect when there is no valid admin session."),
     ("Login with invalid credentials", test_login_invalid_credentials,
@@ -311,6 +329,8 @@ TESTS = [
      "Usernames are compared exactly; do not lower-case them in login()."),
     ("Login with valid credentials", test_login_valid_credentials,
      "login() must set session['admin_id'] and redirect to the dashboard."),
+    ("Logged-in admin adds an account", test_add_second_account,
+     "register() must allow a logged-in admin to add accounts; check logged_in_admin() in routes/auth.py."),
     ("Dashboard", test_dashboard,
      "Check routes/dashboard.py and templates/dashboard.html."),
     ("Page navigation", test_page_navigation,

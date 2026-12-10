@@ -55,10 +55,20 @@ def admin_exists():
     return bool(get_db().scalar("SELECT COUNT(*) FROM app_admin", default=0))
 
 
+def logged_in_admin():
+    """The admin row for the current session, or None."""
+    if "admin_id" not in session:
+        return None
+    return get_db().one("SELECT admin_id FROM app_admin WHERE admin_id = ?", (session["admin_id"],))
+
+
 @bp.route("/register", methods=["GET", "POST"])
 def register():
-    if admin_exists():
-        flash("An admin account already exists. Please log in.", "warning")
+    # The first account can be created by anyone (first run). After that, only a
+    # logged-in admin can add more accounts.
+    first_account = not admin_exists()
+    if not first_account and not logged_in_admin():
+        flash("An admin account already exists. Please log in to add more accounts.", "warning")
         return redirect(url_for("auth.login"))
 
     if request.method == "POST":
@@ -79,6 +89,8 @@ def register():
             flash("New password must be at least 8 characters.", "danger")
         elif password != confirm:
             flash("Passwords do not match.", "danger")
+        elif get_db().one("SELECT admin_id FROM app_admin WHERE username = ?", (username,)):
+            flash("That username is already taken. Choose another one.", "danger")
         else:
             try:
                 get_db().execute(
@@ -86,12 +98,18 @@ def register():
                     "VALUES (?, ?, ?, ?, ?)",
                     (username, email, mobile, nationality, generate_password_hash(password)),
                 )
-                flash("Admin account created. Please log in.", "success")
-                return redirect(url_for("auth.login"))
             except Exception:
                 flash("Could not create the account. Check your details and try again.", "danger")
+            else:
+                if first_account:
+                    flash("Admin account created. Please log in.", "success")
+                    return redirect(url_for("auth.login"))
+                flash(f"Account '{username}' created. They can now log in.", "success")
+                return redirect(url_for("auth.register"))
 
-    return render_template("auth/register.html")
+    accounts = [] if first_account else get_db().query(
+        "SELECT username, email, created_at FROM app_admin ORDER BY admin_id")
+    return render_template("auth/register.html", first_account=first_account, accounts=accounts)
 
 
 @bp.route("/login", methods=["GET", "POST"])

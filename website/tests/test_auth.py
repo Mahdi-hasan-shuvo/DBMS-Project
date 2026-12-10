@@ -49,3 +49,23 @@ def test_session_for_missing_admin_is_rejected(anon_client):
     assert res.status_code == 302
     with anon_client.session_transaction() as sess:
         assert "admin_id" not in sess  # the stale session is cleared
+
+
+def test_logged_in_admin_can_add_more_accounts(anon_client):
+    c = anon_client
+    c.post("/register", data=GOOD)
+    c.post("/login", data={"username": "pharmacist", "password": GOOD["password"]})
+
+    page = c.get("/register")
+    assert page.status_code == 200 and b"Add Admin Account" in page.data
+
+    res = c.post("/register", data={**GOOD, "username": "pharmacist"}, follow_redirects=True)
+    assert b"already taken" in res.data
+    second = {**GOOD, "username": "staff2", "email": "staff2@example.com"}
+    res = c.post("/register", data=second, follow_redirects=True)
+    assert b"Account &#39;staff2&#39; created" in res.data and b"staff2@example.com" in res.data
+
+    # the new account can log in on its own
+    c.post("/logout")
+    res = c.post("/login", data={"username": "staff2", "password": GOOD["password"]}, follow_redirects=True)
+    assert b"Pharmacy Operations Dashboard" in res.data
