@@ -21,9 +21,14 @@ def test_register_login_logout_flow(anon_client):
     res = c.post("/register", data=GOOD, follow_redirects=True)
     assert b"Admin account created" in res.data
 
-    # only one admin may ever register
-    res = c.post("/register", data={**GOOD, "username": "intruder"}, follow_redirects=True)
-    assert b"already exists" in res.data
+    # after logging out, the register page still opens and a second account can be made
+    page = c.get("/register")
+    assert page.status_code == 200 and b"Create Admin Account" in page.data
+    res = c.post("/register", data={**GOOD, "username": "pharmacist"}, follow_redirects=True)
+    assert b"already taken" in res.data
+    res = c.post("/register", data={**GOOD, "username": "second"}, follow_redirects=True)
+    assert b"Admin account created" in res.data
+    assert b"Create New Account" in res.data  # login page has the register button
 
     res = c.post("/login", data={"username": "pharmacist", "password": "wrong"}, follow_redirects=True)
     assert b"Incorrect username or password" in res.data

@@ -46,9 +46,10 @@ demo data. The demo dates are relative to the day the file was generated, so `fl
 
 ## Admin Login (added)
 
-On first launch, open `http://127.0.0.1:5000/register` and create the first administrator
-account. After that, use `http://127.0.0.1:5000/login` to sign in. To add more accounts, log in
-and click the **person +** icon in the top bar (only a logged-in admin can add accounts). All application pages
+On first launch, open `http://127.0.0.1:5000/register` and create an administrator account.
+After that, use `http://127.0.0.1:5000/login` to sign in. The login page has a **Create New Account**
+button, so more accounts can be made at any time; a logged-in admin can also add accounts from the
+**person +** icon in the top bar. All application pages
 require an authenticated admin session. Use the **Logout** button in the top bar to sign out.
 Admin credentials are stored in a separate `app_admin` table with a password hash; existing
 pharmacy tables and records are not modified by this feature.

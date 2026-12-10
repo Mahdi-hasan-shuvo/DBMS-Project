@@ -64,12 +64,9 @@ def logged_in_admin():
 
 @bp.route("/register", methods=["GET", "POST"])
 def register():
-    # The first account can be created by anyone (first run). After that, only a
-    # logged-in admin can add more accounts.
-    first_account = not admin_exists()
-    if not first_account and not logged_in_admin():
-        flash("An admin account already exists. Please log in to add more accounts.", "warning")
-        return redirect(url_for("auth.login"))
+    # Logged out: anyone can create an account, then logs in.
+    # Logged in: the admin adds an account for someone else and stays logged in.
+    adding = logged_in_admin() is not None
 
     if request.method == "POST":
         username = request.form.get("username", "").strip()
@@ -101,15 +98,15 @@ def register():
             except Exception:
                 flash("Could not create the account. Check your details and try again.", "danger")
             else:
-                if first_account:
+                if not adding:
                     flash("Admin account created. Please log in.", "success")
                     return redirect(url_for("auth.login"))
                 flash(f"Account '{username}' created. They can now log in.", "success")
                 return redirect(url_for("auth.register"))
 
-    accounts = [] if first_account else get_db().query(
-        "SELECT username, email, created_at FROM app_admin ORDER BY admin_id")
-    return render_template("auth/register.html", first_account=first_account, accounts=accounts)
+    accounts = get_db().query(
+        "SELECT username, email, created_at FROM app_admin ORDER BY admin_id") if adding else []
+    return render_template("auth/register.html", adding=adding, accounts=accounts)
 
 
 @bp.route("/login", methods=["GET", "POST"])

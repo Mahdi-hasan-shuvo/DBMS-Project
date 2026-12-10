@@ -181,10 +181,16 @@ def test_admin_account_creation(page):
     assert "Admin account created" in flash_messages(page), "no success message"
 
 
-def test_prevent_second_admin(page):
-    page.goto(BASE_URL + "/register")
-    assert current_path(page) == "/login", "register page still open after an admin exists"
-    assert "already exists" in flash_messages(page), "no 'already exists' message"
+def test_register_button_after_logout(page):
+    """Logged out: the login page has a register button and /register opens."""
+    page.goto(BASE_URL + "/login")
+    page.get_by_role("link", name="Create New Account").click()
+    page.wait_for_load_state()
+    assert current_path(page) == "/register", "the register button did not open /register"
+    assert page.locator("h3").inner_text() == "Create Admin Account", "register page title missing"
+    page.get_by_role("link", name="Log in").click()
+    page.wait_for_load_state()
+    assert current_path(page) == "/login", "the 'Log in' link did not go back to /login"
 
 
 def test_add_second_account(page):
@@ -319,8 +325,8 @@ TESTS = [
      "register() must compare password and confirm_password."),
     ("Admin account creation", test_admin_account_creation,
      "Check the INSERT INTO app_admin in register() and that the app_admin table exists."),
-    ("Prevent multiple admin registrations", test_prevent_second_admin,
-     "register() must redirect to login when an admin exists and nobody is logged in."),
+    ("Register button after logout", test_register_button_after_logout,
+     "templates/auth/login.html needs the 'Create New Account' link; register() must stay open when logged out."),
     ("Protected pages need login", test_protected_pages_before_login,
      "require_admin_login() in app.py must redirect when there is no valid admin session."),
     ("Login with invalid credentials", test_login_invalid_credentials,

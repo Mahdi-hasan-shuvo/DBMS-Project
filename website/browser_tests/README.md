@@ -35,7 +35,7 @@ Then open `browser_tests\report\report.html`.
 | 5 | Password length | Under 8 characters is rejected |
 | 6 | Password confirmation | Different passwords are rejected |
 | 7 | Admin account creation | Valid details create the admin |
-| 8 | Sign-up closed to strangers | /register sends visitors to /login once an admin exists |
+| 8 | Register button | Login page has "Create New Account"; /register opens when logged out |
 | 9 | Protected pages | Pages redirect to /login when not logged in |
 | 10 | Invalid login | Wrong password and unknown user are rejected |
 | 11 | Case sensitivity | `ADMIN` does not log in as `admin` |
